@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>神戶・大阪 12/28–12/29 行程</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f2f5f8;--card:#fff;--ink:#1b2733;--sub:#5d6b7a;--line:#d5dde5;--c:#1f6fb5;--pill:#e6f0fa}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--card:#18212b;--ink:#e8eef4;--sub:#9aa8b6;--line:#2c3947;--c:#5aa7ea;--pill:#1d2d3d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+.sub{color:var(--sub);margin:0 0 16px}
+nav{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+nav a{flex:1;text-align:center;padding:10px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+nav a.on{background:var(--c);border-color:var(--c);color:#fff}
+ol{list-style:none;margin:16px 0 0;padding:0 0 0 22px;border-left:4px solid var(--c)}
+#list>li{position:relative;background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+#list>li::before{content:"";position:absolute;left:-33px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
+.t{color:var(--c);font-weight:700;font-size:.9rem}
+.n{font-weight:700;font-size:1.05rem}
+.go{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;background:var(--pill);font-size:.88rem}
+ul{margin:8px 0 0;padding-left:20px;color:var(--sub);font-size:.94rem}
+.warn{color:#b45309}
+a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>神戶・大阪 兩天行程</h1>
+<p class="sub">住宿：大阪花園町</p>
+<nav id="tabs"></nav>
+<ol id="list"></ol>
+</main>
+<script>
+const D={
+d1:{label:"Day 1　12/28",c:"#1f6fb5",items:[
+["11:45","抵達神戶機場"],
+["11:45–13:00","入境、領行李、前往動物王國","Port Liner 神戶空港站 → 計算科學中心",["冬季閉園較早，出發前請查官網"]],
+["13:00–15:45","神戶動物王國"],
+["15:45–16:15","取行李、前往三宮","Port Liner 計算科學中心 → 三宮"],
+["16:15–18:30","三宮中心街、晚餐"],
+["18:30–20:00","前往大阪花園町住宿","阪神本線 三宮駅 → 難波駅 → 花園町"],
+["20:00–20:30","入住、放行李、休息"],
+["20:30–21:00","前往新世界","今船駅 → 惠美須町",["請確認站名：「今船駅」查不到對應車站"]],
+["21:00–22:30","通天閣周邊拍照、吃宵夜","惠美須町 → 今船駅"],
+["22:30–23:00","返回住宿"]]},
+d2:{label:"Day 2　12/29",c:"#1e8a5a",items:[
+["09:30–10:15","難波八阪神社","花園町 → 大國町站 → 步行",["獅子殿：祈求學業、考試、就職順利","社務所可現場書寫御朱印","扇子籤：升學、考試、戀愛運（300日圓）","參拜：投香油錢（5円＝御縁）→ 輕搖鈴 → 鞠躬2次 → 拍手2次 → 默念祈願 → 鞠躬1次"]],
+["10:30–12:00","黑門市場","",["必吃：鮮魚魚豐鰻魚飯","必吃：まぐろや黒銀鮪魚","必吃：魚常鮮魚店","必吃：草莓大福","必吃：石橋食品關東煮","必吃：神戶牛"]],
+["12:30–12:50","FREAK'S STORE なんばパークス店","難波站 → 心齋橋站"],
+["13:10–20:30","心齋橋＋道頓堀","",["心齋橋筋商店街","美國村","大丸心齋橋"]],
+["21:00–22:00","燒肉力丸","心齋橋站 → 大國町站 → 花園町",["建議先訂位"]],
+["22:30–23:00","回家"]]}};
+const esc=s=>String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+function show(){
+  const k=location.hash==="#day2"?"d2":"d1",d=D[k];
+  document.documentElement.style.setProperty("--c",d.c);
+  document.getElementById("tabs").innerHTML=
+    `<a href="#day1" class="${k==="d1"?"on":""}">Day 1　12/28</a><a href="#day2" class="${k==="d2"?"on":""}">Day 2　12/29</a>`;
+  document.getElementById("list").innerHTML=d.items.map(([t,n,go,notes])=>
+    `<li><div class="t">${esc(t)}</div><div class="n">${esc(n)}</div>`+
+    (go?`<span class="go">🚇 ${esc(go)}</span>`:"")+
+    (notes?`<ul>${notes.map(x=>`<li class="${/請確認/.test(x)?"warn":""}">${esc(x)}</li>`).join("")}</ul>`:"")+
+    `</li>`).join("");
+}
+addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
